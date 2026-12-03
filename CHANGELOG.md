@@ -9,4 +9,5 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Added `skill-portability` (`sp`) CLI, library, and Lite/Pro skill bundles to convert and validate skills across Claude Code, Codex, and Cursor (`SK023-R01`..`SK023-R06`).
 - Initial project structure from the factory utility template.

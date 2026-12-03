@@ -1,42 +1,45 @@
 # skill-portability
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk023-skill-portability/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk023-skill-portability/actions/workflows/ci.yml)
-
-Convert and validate a skill across Claude Code, Codex and Cursor: paths, frontmatter fields and rule formats, with a compatibility matrix
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Convert and validate a skill across Claude Code, Codex and Cursor: paths, frontmatter fields and rule formats, with a compatibility matrix.
 
 ## Install
 
 ```sh
-cargo add trysac-skill-portability --git https://github.com/Trysac/sk023-skill-portability
+cargo install --path .
 ```
-
-Requires Rust 1.88 or newer. No dependencies outside the standard library.
 
 ## Usage
 
-```rust
-use skill_portability::{Error, normalize};
+Run from the CLI (`sp` or `skill-portability`) or as a Rust library:
 
-// normalize trims surrounding whitespace and lower-cases the text.
-assert_eq!(normalize("  Hello World ").as_deref(), Ok("hello world"));
-
-// Blank input is rejected explicitly instead of returning an empty string.
-assert_eq!(skill_portability::normalize("   "), Err(Error::Blank));
+```sh
+sp validate ./my-skill --target codex --format md
 ```
 
-## Documentation
+Example output:
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+```markdown
+# Skill Portability Report (validate -> codex)
 
-## License
+Status: **FAIL** (1 finding(s))
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+| Rule | File | Line | Message |
+|---|---|---|---|
+| `SK023-R02` | `SKILL.md` | 6 | Non-portable or tool-specific path `~/.claude/skills/helper` in skill body |
+```
+
+Library example:
+
+```rust
+use skill_portability::{OutputFormat, Target, render_matrix};
+
+let md = render_matrix(OutputFormat::Markdown);
+assert!(md.contains("2025-05-01"));
+assert_eq!(Target::parse("codex").unwrap(), Target::Codex);
+```
+
+## Exit codes
+
+- `0`: No findings or conversion losses.
+- `1`: One or more portability findings or conversion losses (`SK023-R01`..`SK023-R06`).
+- `2`: Usage, CLI argument, or I/O error.
