@@ -1,0 +1,60 @@
+{<!-- -->
+  "version": "2025.05",
+  "verified_date": "2025-05-01",
+  "targets": [
+    {
+      "id": "claude",
+      "display_name": "Claude Code",
+      "skill_dir_pattern": ".claude/skills/<name>/SKILL.md",
+      "entry_file": "SKILL.md",
+      "supported_frontmatter": [
+        "name",
+        "description",
+        "allowed-tools",
+        "model",
+        "version",
+        "license"
+      ],
+      "required_frontmatter": [
+        "name",
+        "description"
+      ]
+    },
+    {
+      "id": "codex",
+      "display_name": "Codex",
+      "skill_dir_pattern": ".codex/skills/<name>/SKILL.md",
+      "entry_file": "SKILL.md",
+      "supported_frontmatter": [
+        "name",
+        "description",
+        "version",
+        "license"
+      ],
+      "required_frontmatter": [
+        "name",
+        "description"
+      ]
+    },
+    {
+      "id": "cursor",
+      "display_name": "Cursor",
+      "skill_dir_pattern": ".cursor/rules/<name>/SKILL.md",
+      "entry_file": "SKILL.md",
+      "supported_frontmatter": [
+        "name",
+        "description",
+        "globs",
+        "alwaysApply",
+        "version",
+        "license"
+      ],
+      "required_frontmatter": [
+        "name",
+        "description",
+        "globs",
+        "alwaysApply"
+      ]
+    }
+  ]
+}
