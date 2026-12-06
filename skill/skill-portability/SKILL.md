@@ -1,6 +1,8 @@
 ---
 name: skill-portability
 description: "Convert and validate a skill across Claude Code, Codex and Cursor: paths, frontmatter fields and rule formats, with a compatibility matrix. Use when publishing one skill for several agents or fixing cross-platform layout."
+metadata:
+  version: "1.0.0"
 ---
 
 # Skill Portability (Lite)
@@ -13,6 +15,14 @@ Validate and prepare an agent skill so it works across **Claude Code**, **Codex*
 - Checking whether an existing skill folder works across other agents.
 - Generating or consulting the compatibility matrix across agents.
 - Diagnosing symlinks that fail on Windows checkouts.
+
+## When NOT to use
+
+- Writing the skill content itself or its description: use skill-trigger-writer.
+- Agents other than Claude Code, Codex and Cursor: the compatibility matrix does not cover them.
+- Checking a third-party skill before installing it: use skill-supply-guard.
+- Measuring whether the converted skill behaves the same on each agent: run skill-evals per platform.
+- Repo-wide agent context files (AGENTS.md per stack): use agents-md-by-stack.
 
 ## Agent Flow
 
